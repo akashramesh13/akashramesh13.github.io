@@ -7,10 +7,10 @@
 :root {
   color-scheme: light dark;
 
-  /* Font Stacks — Apple Canonical Hierarchy */
-  --apple-font: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-display: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --apple-text: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* Font Stacks — Inter on Android/Windows/Linux (never Android Roboto), SF Pro on Apple platforms */
+  --apple-font: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --apple-display: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --apple-text: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --apple-mono: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
   /* Animation */
@@ -83,17 +83,17 @@
   --bg-surface2: #2C2C2E;
   --bg-card: #1C1C1E;
   --text-main: #F5F5F7;
-  --text-muted: #A1A1A6;
-  --text-secondary: #86868B;
-  --accent: #2997FF;
-  --accent-secondary: #47A8FF;
-  --header-bg: rgba(0, 0, 0, 0.72);
-  --tag-bg: rgba(41, 151, 255, 0.1);
-  --tag-border: rgba(41, 151, 255, 0.25);
-  --glass-border: #38383A;
+  --text-muted: #AEAEB2;
+  --text-secondary: #8E8E93;
+  --accent: #0A84FF;
+  --accent-secondary: #409CFF;
+  --header-bg: rgba(22, 22, 23, 0.82);
+  --tag-bg: rgba(10, 132, 255, 0.14);
+  --tag-border: rgba(10, 132, 255, 0.28);
+  --glass-border: rgba(84, 84, 88, 0.55);
   --glass-highlight: rgba(255, 255, 255, 0.08);
-  --border: #38383A;
-  --selection: rgba(41, 151, 255, 0.25);
+  --border: rgba(84, 84, 88, 0.55);
+  --selection: rgba(10, 132, 255, 0.28);
 }
 
 /* OS Dark Mode Fallback */
@@ -104,18 +104,24 @@
     --bg-surface2: #2C2C2E;
     --bg-card: #1C1C1E;
     --text-main: #F5F5F7;
-    --text-muted: #A1A1A6;
-    --text-secondary: #86868B;
-    --accent: #2997FF;
-    --accent-secondary: #47A8FF;
-    --header-bg: rgba(0, 0, 0, 0.72);
-    --tag-bg: rgba(41, 151, 255, 0.1);
-    --tag-border: rgba(41, 151, 255, 0.25);
-    --glass-border: #38383A;
+    --text-muted: #AEAEB2;
+    --text-secondary: #8E8E93;
+    --accent: #0A84FF;
+    --accent-secondary: #409CFF;
+    --header-bg: rgba(22, 22, 23, 0.82);
+    --tag-bg: rgba(10, 132, 255, 0.14);
+    --tag-border: rgba(10, 132, 255, 0.28);
+    --glass-border: rgba(84, 84, 88, 0.55);
     --glass-highlight: rgba(255, 255, 255, 0.08);
-    --border: #38383A;
-    --selection: rgba(41, 151, 255, 0.25);
+    --border: rgba(84, 84, 88, 0.55);
+    --selection: rgba(10, 132, 255, 0.28);
   }
+}
+
+html.platform-apple {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  --apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  --apple-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
 }
 
 * {
@@ -132,17 +138,22 @@ html {
 
 body {
   font-family: var(--apple-font);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   background-color: var(--bg-main);
   color: var(--text-main);
   overflow-x: hidden;
-  line-height: 1.47059;
-  letter-spacing: -0.022em;
+  line-height: 1.5;
+  letter-spacing: -0.011em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   transition:
     background-color 0.25s ease,
     color 0.25s ease;
+}
+
+html.platform-apple body {
+  letter-spacing: -0.018em;
 }
 
 body.menu-open {
@@ -169,12 +180,22 @@ body.menu-open {
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
+/* Keep backdrop blur on ::before so position: fixed mobile drawer (.nav-links) covers full 100dvh */
 .glass-high {
+  background: transparent;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+}
+
+header.glass-high::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   background: var(--header-bg);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
+  z-index: -1;
+  transition: background-color 0.25s ease;
 }
 
 .glass-interactive {
@@ -196,7 +217,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
@@ -229,7 +250,7 @@ header.hide {
   color: var(--text-main);
   font-size: 1.25rem;
   font-weight: 600;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-family: var(--apple-display);
   letter-spacing: -0.02em;
   display: inline-flex;
   align-items: center;
@@ -268,7 +289,7 @@ nav {
   text-decoration: none;
   color: var(--text-muted);
   font-weight: 500;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 13.5px;
   letter-spacing: -0.01em;
   position: relative;
@@ -487,7 +508,7 @@ nav {
 .btn {
   padding: 11px 24px;
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -580,7 +601,7 @@ nav {
 
 .about-image-caption {
   text-align: center;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   color: var(--text-secondary);
   margin-top: 10px;
@@ -653,7 +674,7 @@ nav {
   font-size: 13px;
   font-weight: 500;
   color: var(--accent);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   display: block;
   margin-bottom: 14px;
 }
@@ -678,7 +699,7 @@ nav {
   color: var(--text-main);
   padding: 4px 12px;
   border-radius: 980px; /* Apple Pill Tags */
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 12px;
   font-weight: 500;
 }
@@ -694,7 +715,7 @@ nav {
 .project-actions a {
   color: var(--text-main);
   text-decoration: none;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   font-size: 13.5px;
   font-weight: 500;
   transition: color 0.15s ease;
@@ -755,7 +776,7 @@ nav {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   color: var(--text-main);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-family: var(--apple-text);
   text-decoration: none;
   font-size: 13.5px;
   font-weight: 500;

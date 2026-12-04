@@ -4,13 +4,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
   <title>Akash Ramesh</title>
   <script>
     (function () {
+      if (/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent)) {
+        document.documentElement.classList.add("platform-apple");
+      }
       var savedTheme = localStorage.getItem("portfolio-theme") || "theme-system";
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       var cssTheme = savedTheme === "theme-system" ? (prefersDark ? "theme-terminal" : "theme-light") : savedTheme;
       document.documentElement.classList.add(cssTheme);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", cssTheme === "theme-light" ? "#ffffff" : "#000000");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

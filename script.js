@@ -206,6 +206,12 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById(activeIconId).classList.add("active");
     }
 
+    // Update mobile browser chrome theme-color
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute("content", cssTheme === "theme-light" ? "#ffffff" : "#000000");
+    }
+
     // Update Dynamic Favicon (uses resolved CSS theme)
     updateFavicon(cssTheme);
 
