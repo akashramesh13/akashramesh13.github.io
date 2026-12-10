@@ -66,7 +66,7 @@ $(document).ready(function () {
 
   // Scroll Reveal Animations (Apple Clean Fade — reveals once and stays visible)
   const revealElements = document.querySelectorAll(
-    "#about h2, .about-text p, .about-image, #projects h2, .project-card, #contact h2, .contact-text"
+    "#about h2, .about-text p, #projects h2, .project-card, #contact h2, .contact-text"
   );
 
   if (revealElements.length > 0) {
