@@ -21,24 +21,24 @@
   --section-spacing: 80px;
   --section-padding-x: 5%;
 
-  /* Default / Light Palette (Apple Canonical) */
+  /* Default / Light Palette (Clean Ecosystem White & Neutral Hairlines) */
   --bg-main: #FFFFFF;
-  --bg-surface: #F5F5F7;
-  --bg-surface2: #E8E8ED;
+  --bg-surface: #FAFAFA;
+  --bg-surface2: #F1F5F9;
   --bg-card: #FFFFFF;
-  --text-main: #1D1D1F;
-  --text-muted: #6E6E73;
-  --text-secondary: #86868B;
-  --accent: #0071E3;
-  --accent-secondary: #0077ED;
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --tag-bg: rgba(0, 113, 227, 0.08);
-  --tag-border: rgba(0, 113, 227, 0.2);
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --text-secondary: #6B7280;
+  --accent: #1A73E8;
+  --accent-secondary: #0066CC;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --tag-bg: #F8F9FA;
+  --tag-border: #E5E7EB;
   --grid-color: transparent;
-  --glass-border: #D2D2D7;
-  --glass-highlight: rgba(255, 255, 255, 0.8);
-  --border: #D2D2D7;
-  --selection: rgba(0, 113, 227, 0.2);
+  --glass-border: #E5E7EB;
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --border: #E5E7EB;
+  --selection: rgba(26, 115, 232, 0.16);
 }
 
 @media (max-width: 900px) {
@@ -58,21 +58,21 @@
 :root.theme-light {
   color-scheme: light;
   --bg-main: #FFFFFF;
-  --bg-surface: #F5F5F7;
-  --bg-surface2: #E8E8ED;
+  --bg-surface: #FAFAFA;
+  --bg-surface2: #F1F5F9;
   --bg-card: #FFFFFF;
-  --text-main: #1D1D1F;
-  --text-muted: #6E6E73;
-  --text-secondary: #86868B;
-  --accent: #0071E3;
-  --accent-secondary: #0077ED;
-  --header-bg: rgba(255, 255, 255, 0.72);
-  --tag-bg: rgba(0, 113, 227, 0.08);
-  --tag-border: rgba(0, 113, 227, 0.2);
-  --glass-border: #D2D2D7;
-  --glass-highlight: rgba(255, 255, 255, 0.8);
-  --border: #D2D2D7;
-  --selection: rgba(0, 113, 227, 0.2);
+  --text-main: #111827;
+  --text-muted: #6B7280;
+  --text-secondary: #6B7280;
+  --accent: #1A73E8;
+  --accent-secondary: #0066CC;
+  --header-bg: rgba(255, 255, 255, 0.85);
+  --tag-bg: #F8F9FA;
+  --tag-border: #E5E7EB;
+  --glass-border: #E5E7EB;
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --border: #E5E7EB;
+  --selection: rgba(26, 115, 232, 0.16);
 }
 
 /* Explicit Dark Theme (Terminal / Dark / Catppuccin) */
@@ -405,7 +405,7 @@ nav {
 .content-wrapper,
 .content {
   width: 100%;
-  max-width: 980px; /* Apple Canonical Page Width */
+  max-width: 1040px;
   margin: 0 auto;
 }
 
@@ -584,19 +584,19 @@ nav {
   font-weight: 600;
 }
 
-/* PROJECTS (Apple Grid) */
+/* PROJECTS (2x2 Symmetric Grid on Crisp Hairline Stage) */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
 }
 
 .project-card {
-  border-radius: 18px;
+  border-radius: 16px;
   border: 1px solid var(--border);
   background: var(--bg-card);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+  box-shadow: none;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -609,12 +609,13 @@ nav {
 .project-card:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
 }
 
 .card-image-wrapper {
   width: 100%;
-  height: 190px;
+  height: 224px;
+  padding: 14px 14px 0;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   background: var(--bg-surface);
@@ -624,6 +625,11 @@ nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+  border-radius: 10px 10px 0 0;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  display: block;
   transition: transform 0.4s var(--smooth-easing);
 }
 
@@ -682,7 +688,9 @@ nav {
 
 .project-actions {
   display: flex;
-  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   border-top: 1px solid var(--border);
   padding-top: 16px;
   margin-top: auto;
@@ -695,9 +703,14 @@ nav {
   font-size: 13.5px;
   font-weight: 500;
   transition: color 0.15s ease;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
+}
+
+.project-actions a svg {
+  flex-shrink: 0;
 }
 
 .project-actions a:hover {
@@ -707,13 +720,13 @@ nav {
 /* CONTACT SECTION */
 #contact {
   position: relative;
-  min-height: calc(70svh - 52px);
+  min-height: calc(100svh - 52px);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding-top: clamp(60px, 8vh, 100px);
-  padding-bottom: clamp(80px, 10vh, 140px);
+  padding-bottom: clamp(60px, 8vh, 100px);
   box-sizing: border-box;
   scroll-margin-top: 52px;
 }
