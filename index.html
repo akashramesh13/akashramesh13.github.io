@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="theme-color" content="#000000" />
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
   <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
@@ -18,6 +19,7 @@
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       var cssTheme = savedTheme === "theme-system" ? (prefersDark ? "theme-terminal" : "theme-light") : savedTheme;
       document.documentElement.classList.add(cssTheme);
+      document.documentElement.style.colorScheme = cssTheme === "theme-light" ? "light" : "dark";
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute("content", cssTheme === "theme-light" ? "#ffffff" : "#000000");
     })();
@@ -32,10 +34,6 @@
 </head>
 
 <body>
-  <!-- Fixed Background Canvas -->
-  <div id="bg-canvas"></div>
-  <div id="bg-glow"></div>
-
   <header class="glass-high">
     <div class="logo">
       <a href="#home"><span class="bracket">&lt;</span>A<span class="bracket">/&gt;</span></a>

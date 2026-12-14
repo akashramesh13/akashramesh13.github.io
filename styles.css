@@ -56,6 +56,7 @@
 
 /* Explicit Light Theme */
 :root.theme-light {
+  color-scheme: light;
   --bg-main: #FFFFFF;
   --bg-surface: #F5F5F7;
   --bg-surface2: #E8E8ED;
@@ -78,6 +79,7 @@
 :root.theme-terminal,
 :root.theme-catppuccin,
 :root.theme-dark {
+  color-scheme: dark;
   --bg-main: #000000;
   --bg-surface: #1C1C1E;
   --bg-surface2: #2C2C2E;
@@ -99,6 +101,7 @@
 /* OS Dark Mode Fallback */
 @media (prefers-color-scheme: dark) {
   :root:not(.theme-light) {
+    color-scheme: dark;
     --bg-main: #000000;
     --bg-surface: #1C1C1E;
     --bg-surface2: #2C2C2E;
@@ -372,12 +375,12 @@ nav {
   align-items: center;
   justify-content: center;
   position: relative;
-  background: radial-gradient(ellipse 70% 50% at 50% 25%, rgba(0, 113, 227, 0.05), transparent 75%);
+  background: var(--bg-main);
 }
 
 :root.theme-dark .hero-section,
 :root.theme-terminal .hero-section {
-  background: radial-gradient(ellipse 70% 50% at 50% 25%, rgba(41, 151, 255, 0.08), transparent 75%);
+  background: var(--bg-main);
 }
 
 .section:not(.hero-section) {
@@ -490,10 +493,7 @@ nav {
 }
 
 .highlight {
-  background: linear-gradient(135deg, var(--accent) 0%, #43B5FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--accent);
 }
 
 .btn-container {
@@ -848,19 +848,24 @@ nav {
     height: 100vh;
     height: 100dvh;
     background: var(--bg-main);
-    border-left: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     padding: 2rem;
-    box-shadow: -10px 0 40px rgba(0, 0, 0, 0.35);
-    transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    visibility: hidden;
+    pointer-events: none;
+    box-shadow: none;
+    transition:
+      right 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0.35s;
     z-index: 1000;
   }
 
   .nav-links.active {
     right: 0;
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .nav-links li {

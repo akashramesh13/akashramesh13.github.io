@@ -88,14 +88,6 @@ $(document).ready(function () {
     revealElements.forEach((el) => revealObserver.observe(el));
   }
 
-  // Global Cursor Tracking for Grid Glow
-  document.body.addEventListener("mousemove", function (e) {
-    // Using clientX/Y since the background is fixed to the viewport
-    document.body.style.setProperty("--mouse-x", e.clientX + "px");
-    document.body.style.setProperty("--mouse-y", e.clientY + "px");
-    document.documentElement.style.setProperty("--mouse-x", e.clientX + "px");
-    document.documentElement.style.setProperty("--mouse-y", e.clientY + "px");
-  });
 });
 
 // Typing Hook
@@ -191,6 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Clear all theme classes and apply the resolved one
     document.documentElement.classList.remove("theme-light", "theme-terminal", "theme-catppuccin");
     document.documentElement.classList.add(cssTheme);
+    document.documentElement.style.colorScheme = cssTheme === "theme-light" ? "light" : "dark";
 
     if (saveToStorage) {
       localStorage.setItem("portfolio-theme", themeName);
