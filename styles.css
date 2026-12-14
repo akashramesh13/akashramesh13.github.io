@@ -94,8 +94,6 @@
 
 /* Explicit Dark Theme */
 :root[data-theme="dark"],
-:root.theme-terminal,
-:root.theme-catppuccin,
 :root.theme-dark {
   color-scheme: dark;
   --bg-canvas: #000000;
@@ -194,12 +192,6 @@ html.platform-apple body {
 
 body.menu-open {
   overflow: hidden;
-}
-
-/* ─── Apple HIG: Clean canvas, no decorative grid or mouse glow ─── */
-#bg-canvas,
-#bg-glow {
-  display: none !important;
 }
 
 /* TYPOGRAPHY */
@@ -367,11 +359,6 @@ nav {
   background: var(--bg-canvas);
 }
 
-:root.theme-dark .hero-section,
-:root.theme-terminal .hero-section {
-  background: var(--bg-canvas);
-}
-
 .section:not(.hero-section) {
   padding-top: var(--section-spacing);
   padding-bottom: var(--section-spacing);
@@ -417,48 +404,6 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 980px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
-  letter-spacing: -0.01em;
-  transition: all 0.2s ease;
-}
-
-.hero-badge:hover {
-  border-color: var(--accent);
-  color: var(--text-primary);
-  transform: translateY(-1px);
-}
-
-.badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #34C759;
-  box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.25);
-  animation: applePulseDot 2s ease-in-out infinite;
-}
-
-@keyframes applePulseDot {
-  0%, 100% {
-    box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.25);
-  }
-  50% {
-    box-shadow: 0 0 0 5px rgba(52, 199, 89, 0.08);
-  }
 }
 
 .hero-title {
