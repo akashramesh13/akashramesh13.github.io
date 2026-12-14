@@ -598,33 +598,25 @@ nav {
 
 .project-card:hover {
   transform: translateY(-4px);
-  border-color: var(--border-hover);
+  border-color: var(--accent);
   box-shadow: var(--shadow);
 }
 
 .card-image-wrapper {
   width: 100%;
-  height: 224px;
-  padding: 14px 14px 0;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
   background: var(--bg-stage);
 }
 
 .project-image {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top center;
-  border-radius: 10px 10px 0 0;
-  border: 1px solid var(--border);
-  border-bottom: none;
-  display: block;
-  transition: transform 0.4s var(--smooth-easing);
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.03);
+  border: none;
+  border-radius: 0;
 }
 
 .project-content {
