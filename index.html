@@ -16,12 +16,18 @@
         document.documentElement.classList.add("platform-apple");
       }
       var savedTheme = localStorage.getItem("portfolio-theme") || "theme-system";
+      if (savedTheme === "theme-terminal" || savedTheme === "theme-catppuccin") {
+        savedTheme = "theme-dark";
+        localStorage.setItem("portfolio-theme", savedTheme);
+      }
       var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var cssTheme = savedTheme === "theme-system" ? (prefersDark ? "theme-terminal" : "theme-light") : savedTheme;
+      var cssTheme = savedTheme === "theme-system" ? (prefersDark ? "theme-dark" : "theme-light") : savedTheme;
+      var resolvedMode = cssTheme === "theme-light" ? "light" : "dark";
       document.documentElement.classList.add(cssTheme);
-      document.documentElement.style.colorScheme = cssTheme === "theme-light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", resolvedMode);
+      document.documentElement.style.colorScheme = resolvedMode;
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", cssTheme === "theme-light" ? "#ffffff" : "#000000");
+      if (meta) meta.setAttribute("content", resolvedMode === "light" ? "#ffffff" : "#000000");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,9 +123,14 @@
 
         <p>
           Hey, I'm <strong>Akash</strong> - a Platform Engineer at
-          <strong>ADP India</strong>. I spend most of my time playing chess, but I genuinely enjoy taking ideas from a
-          blank editor to
-          something people can actually use.
+          <strong>ADP India</strong>. I spend most of my time playing
+          <a
+            href="https://www.chess.com/member/bugfreebishop"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="about-link"
+          >chess</a>,
+          but I genuinely enjoy taking ideas from a blank editor to something people can actually use.
         </p>
 
         <p>
@@ -288,20 +299,41 @@
         <a href="mailto:hello@akashramesh.in">hello@akashramesh.in</a>.
       </p>
       <div class="social-icons">
-        <a href="https://github.com/akashramesh13" target="_blank">
+        <a href="https://github.com/akashramesh13" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
 
-        <a href="https://www.linkedin.com/in/akashramesh1999/" target="_blank">
+        <a href="https://www.linkedin.com/in/akashramesh1999/" target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
 
-        <a href="https://leetcode.com/u/akashramesh13/" target="_blank">
+        <a href="https://leetcode.com/u/akashramesh13/" target="_blank" rel="noopener noreferrer">
           LeetCode
+        </a>
+
+        <a
+          href="https://www.chess.com/member/bugfreebishop"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chess.com profile bugfreebishop"
+          title="Chess.com: bugfreebishop"
+        >
+          Chess.com (@bugfreebishop)
         </a>
       </div>
     </div>
   </section>
+
+  <dialog id="light-theme-dialog" class="apple-dialog" closedby="any" aria-labelledby="light-theme-dialog-title" aria-describedby="light-theme-dialog-desc">
+    <h1 id="light-theme-dialog-title" class="apple-dialog__title">Use Light Theme?</h1>
+    <p id="light-theme-dialog-desc" class="apple-dialog__message">
+      Black ink on pure white paper reduces text halation, keeps typography sharper, and eases eye strain while reading. Still prefer dark mode? You can switch anytime.
+    </p>
+    <div class="apple-dialog__actions">
+      <button type="button" id="light-theme-choose-dark" class="apple-dialog__btn apple-dialog__btn--secondary">Use Dark Mode</button>
+      <button type="button" id="light-theme-choose-light" class="apple-dialog__btn apple-dialog__btn--primary" autofocus>Use Light Theme</button>
+    </div>
+  </dialog>
 
   <script src="script.js"></script>
 </body>

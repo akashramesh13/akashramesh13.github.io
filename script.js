@@ -116,35 +116,37 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 // The rest of your JS for themes and navigation remains entirely unchanged.
 
-// 4-Way Theme Switcher Logic (System Default + 3 manual themes)
+// 3-Way Theme Switcher Logic (System Default + Light + Dark + Light Theme recommendation modal)
 document.addEventListener("DOMContentLoaded", () => {
-  const body = document.body;
   const themeToggle = document.getElementById("theme-toggle");
+  const lightNudgeDialog = document.getElementById("light-theme-dialog");
+  const chooseLightBtn = document.getElementById("light-theme-choose-light");
+  const chooseDarkBtn = document.getElementById("light-theme-choose-dark");
+  const LIGHT_NUDGE_KEY = "portfolio-light-nudge-seen";
 
-  // Theme cycle order: system is first and default
-  const themes = ["theme-system", "theme-light", "theme-terminal"];
+  const themes = ["theme-system", "theme-light", "theme-dark"];
   const icons = {
     "theme-system": "icon-system",
     "theme-light": "icon-sun",
-    "theme-terminal": "icon-moon",
+    "theme-dark": "icon-moon",
   };
 
-  // Resolve OS preference to a concrete theme
   function getSystemTheme() {
     const prefersDark =
       window.matchMedia &&
       window.matchMedia("(prefers-color-scheme: dark)").matches;
-    return prefersDark ? "theme-terminal" : "theme-light";
+    return prefersDark ? "theme-dark" : "theme-light";
   }
 
-  // 1. Check for saved override, otherwise default to system
   let savedTheme = localStorage.getItem("portfolio-theme");
-  let currentTheme = savedTheme || "theme-system";
+  if (savedTheme === "theme-terminal" || savedTheme === "theme-catppuccin") {
+    savedTheme = "theme-dark";
+    localStorage.setItem("portfolio-theme", savedTheme);
+  }
+  let currentTheme = themes.includes(savedTheme) ? savedTheme : "theme-system";
 
-  // Apply initial theme
   applyTheme(currentTheme, false);
 
-  // 2. Real-time listener: auto-switch when OS theme changes (only in system mode)
   window
     .matchMedia("(prefers-color-scheme: dark)")
     .addEventListener("change", () => {
@@ -153,80 +155,124 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-  // 3. Manual Toggle Handler
+  if (lightNudgeDialog) {
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+      let pressedOutside = false;
+      const isOutside = (e) => {
+        const rect = lightNudgeDialog.getBoundingClientRect();
+        return (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        );
+      };
+      lightNudgeDialog.addEventListener("pointerdown", (e) => {
+        pressedOutside = isOutside(e);
+      });
+      lightNudgeDialog.addEventListener("pointerup", (e) => {
+        if (pressedOutside && isOutside(e)) {
+          lightNudgeDialog.close();
+        }
+      });
+    }
+
+    chooseLightBtn?.addEventListener("click", () => {
+      localStorage.setItem(LIGHT_NUDGE_KEY, "1");
+      currentTheme = "theme-light";
+      applyTheme("theme-light", true);
+      lightNudgeDialog.close();
+    });
+
+    chooseDarkBtn?.addEventListener("click", () => {
+      localStorage.setItem(LIGHT_NUDGE_KEY, "1");
+      currentTheme = "theme-dark";
+      applyTheme("theme-dark", true);
+      lightNudgeDialog.close();
+    });
+  }
+
   themeToggle.addEventListener("click", () => {
-    let currentIndex = themes.indexOf(currentTheme);
-    let nextIndex = (currentIndex + 1) % themes.length;
-    currentTheme = themes[nextIndex];
+    const isSystemDark =
+      window.matchMedia &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const cycleOrder = isSystemDark
+      ? ["theme-system", "theme-light", "theme-dark"]
+      : ["theme-system", "theme-dark", "theme-light"];
+    const currentIndex = cycleOrder.indexOf(currentTheme);
+    const nextMode = cycleOrder[(currentIndex + 1) % cycleOrder.length];
+    const currentResolved =
+      currentTheme === "theme-system" ? getSystemTheme() : currentTheme;
+    const nextResolved =
+      nextMode === "theme-system" ? getSystemTheme() : nextMode;
+
+    const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
+    if (
+      lightNudgeDialog &&
+      !nudgeSeen &&
+      (currentResolved === "theme-dark" || nextResolved === "theme-dark")
+    ) {
+      lightNudgeDialog.showModal();
+      return;
+    }
+
+    currentTheme = nextMode;
 
     if (currentTheme === "theme-system") {
-      // Going back to system = remove override
       localStorage.removeItem("portfolio-theme");
       applyTheme(currentTheme, false);
     } else {
-      // User explicitly chose a theme
       applyTheme(currentTheme, true);
     }
 
-    // Butter animation
     themeToggle.style.transform = "scale(0.9) rotate(45deg)";
     setTimeout(() => {
       themeToggle.style.transform = "";
     }, 200);
   });
 
-  // Core update function
   function applyTheme(themeName, saveToStorage = false) {
-    // Resolve the actual CSS class to apply
     const cssTheme = themeName === "theme-system" ? getSystemTheme() : themeName;
+    const resolvedMode = cssTheme === "theme-light" ? "light" : "dark";
 
-    // Clear all theme classes and apply the resolved one
-    document.documentElement.classList.remove("theme-light", "theme-terminal", "theme-catppuccin");
+    document.documentElement.classList.remove("theme-light", "theme-dark", "theme-terminal", "theme-catppuccin");
     document.documentElement.classList.add(cssTheme);
-    document.documentElement.style.colorScheme = cssTheme === "theme-light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", resolvedMode);
+    document.documentElement.style.colorScheme = resolvedMode;
 
     if (saveToStorage) {
       localStorage.setItem("portfolio-theme", themeName);
     }
 
-    // Swap the SVG icon to match the selected mode (not the resolved theme)
     document.querySelectorAll(".theme-svg").forEach((svg) => {
       svg.classList.remove("active");
     });
 
-    const activeIconId = icons[themeName];
-    if (document.getElementById(activeIconId)) {
-      document.getElementById(activeIconId).classList.add("active");
-    }
+    const activeIconId = icons[themeName] || "icon-system";
+    document.getElementById(activeIconId)?.classList.add("active");
 
-    // Update mobile browser chrome theme-color
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute("content", cssTheme === "theme-light" ? "#ffffff" : "#000000");
+      metaTheme.setAttribute("content", resolvedMode === "light" ? "#ffffff" : "#000000");
     }
 
-    // Update Dynamic Favicon (uses resolved CSS theme)
     updateFavicon(cssTheme);
 
-    // Swap Theme-Aware Images (uses resolved CSS theme)
     document.querySelectorAll(".theme-aware-img").forEach((img) => {
-      if (cssTheme === "theme-light") {
-        img.src = img.getAttribute("data-light");
-      } else {
-        // Both terminal and catppuccin are dark themes
-        img.src = img.getAttribute("data-dark");
-      }
+      img.src =
+        resolvedMode === "light"
+          ? img.getAttribute("data-light")
+          : img.getAttribute("data-dark");
     });
   }
 
-  // Helper to dynamically change favicon based on theme color (Apple HIG Palette)
   function updateFavicon(themeName) {
     let accentColor = "#0071E3";
     let bgColor = "#FFFFFF";
     let textColor = "#1D1D1F";
 
-    if (themeName === "theme-terminal" || themeName === "theme-catppuccin") {
-      accentColor = "#2997FF";
+    if (themeName !== "theme-light") {
+      accentColor = "#0A84FF";
       bgColor = "#000000";
       textColor = "#F5F5F7";
     }
