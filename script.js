@@ -90,32 +90,6 @@ $(document).ready(function () {
 
 });
 
-// Typing Hook
-// Add this small modification to your existing Typed.js setup
-document.addEventListener("DOMContentLoaded", function () {
-  const targetElement = document.getElementById("typed-output");
-  if (targetElement) {
-    new Typed("#typed-output", {
-      strings: [
-        "build things I wish existed.",
-        "think moves ahead, usually.",
-        "prefer privacy over convenience.",
-        "believe less is more.",
-        "debug for fun sometimes.",
-        "play the French. No regrets.",
-      ],
-      typeSpeed: 45,
-      backSpeed: 20,
-      backDelay: 2500, // Slightly longer pause to let the reader read
-      startDelay: 400,
-      loop: true,
-    });
-  }
-
-  // Easter Egg logic remains exactly the same...
-});
-// The rest of your JS for themes and navigation remains entirely unchanged.
-
 // 3-Way Theme Switcher Logic (System Default + Light + Dark + Light Theme recommendation modal)
 document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("theme-toggle");

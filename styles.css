@@ -25,6 +25,7 @@
   --bg-surface: #F5F5F7;
   --bg-surface-hover: #E8E8ED;
   --bg-card: #FFFFFF;
+  --bg-stage: #FAFAFA;
   --text-primary: #1D1D1F;
   --text-secondary: #6E6E73;
   --text-muted: #86868B;
@@ -34,12 +35,10 @@
   --accent-subtle: rgba(0, 113, 227, 0.12);
   --fill-contrast: #1D1D1F;
   --text-on-contrast: #FFFFFF;
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --header-bg: #FFFFFF;
   --tag-bg: #F5F5F7;
   --tag-border: #E5E7EB;
   --grid-color: transparent;
-  --glass-border: #E5E7EB;
-  --glass-highlight: rgba(255, 255, 255, 0.9);
   --border: #E5E7EB;
   --border-strong: #D2D2D7;
   --border-hover: #86868B;
@@ -59,6 +58,7 @@
 @media (max-width: 768px) {
   :root {
     --section-spacing: 48px;
+    --section-padding-x: 18px;
   }
 }
 
@@ -70,6 +70,7 @@
   --bg-surface: #F5F5F7;
   --bg-surface-hover: #E8E8ED;
   --bg-card: #FFFFFF;
+  --bg-stage: #FAFAFA;
   --text-primary: #1D1D1F;
   --text-secondary: #6E6E73;
   --text-muted: #86868B;
@@ -79,11 +80,9 @@
   --accent-subtle: rgba(0, 113, 227, 0.12);
   --fill-contrast: #1D1D1F;
   --text-on-contrast: #FFFFFF;
-  --header-bg: rgba(255, 255, 255, 0.85);
+  --header-bg: #FFFFFF;
   --tag-bg: #F5F5F7;
   --tag-border: #E5E7EB;
-  --glass-border: #E5E7EB;
-  --glass-highlight: rgba(255, 255, 255, 0.9);
   --border: #E5E7EB;
   --border-strong: #D2D2D7;
   --border-hover: #86868B;
@@ -100,9 +99,10 @@
 :root.theme-dark {
   color-scheme: dark;
   --bg-canvas: #000000;
-  --bg-surface: #1C1C1E;
-  --bg-surface-hover: #2C2C2E;
-  --bg-card: #1C1C1E;
+  --bg-surface: #141414;
+  --bg-surface-hover: #1C1C1E;
+  --bg-card: #0D0D0D;
+  --bg-stage: #141414;
   --text-primary: #F5F5F7;
   --text-secondary: #AEAEB2;
   --text-muted: #8E8E93;
@@ -112,13 +112,11 @@
   --accent-subtle: rgba(10, 132, 255, 0.2);
   --fill-contrast: #F5F5F7;
   --text-on-contrast: #1D1D1F;
-  --header-bg: rgba(22, 22, 23, 0.82);
-  --tag-bg: rgba(10, 132, 255, 0.14);
-  --tag-border: rgba(10, 132, 255, 0.28);
-  --glass-border: rgba(84, 84, 88, 0.55);
-  --glass-highlight: rgba(255, 255, 255, 0.08);
-  --border: rgba(84, 84, 88, 0.55);
-  --border-strong: rgba(84, 84, 88, 0.72);
+  --header-bg: #000000;
+  --tag-bg: #141414;
+  --tag-border: #262626;
+  --border: #262626;
+  --border-strong: #38383A;
   --border-hover: #8E8E93;
   --hover-overlay: rgba(255, 255, 255, 0.06);
   --selection: rgba(10, 132, 255, 0.24);
@@ -131,9 +129,10 @@
   :root:not([data-theme="light"]):not(.theme-light) {
     color-scheme: dark;
     --bg-canvas: #000000;
-    --bg-surface: #1C1C1E;
-    --bg-surface-hover: #2C2C2E;
-    --bg-card: #1C1C1E;
+    --bg-surface: #141414;
+    --bg-surface-hover: #1C1C1E;
+    --bg-card: #0D0D0D;
+    --bg-stage: #141414;
     --text-primary: #F5F5F7;
     --text-secondary: #AEAEB2;
     --text-muted: #8E8E93;
@@ -143,13 +142,11 @@
     --accent-subtle: rgba(10, 132, 255, 0.2);
     --fill-contrast: #F5F5F7;
     --text-on-contrast: #1D1D1F;
-    --header-bg: rgba(22, 22, 23, 0.82);
-    --tag-bg: rgba(10, 132, 255, 0.14);
-    --tag-border: rgba(10, 132, 255, 0.28);
-    --glass-border: rgba(84, 84, 88, 0.55);
-    --glass-highlight: rgba(255, 255, 255, 0.08);
-    --border: rgba(84, 84, 88, 0.55);
-    --border-strong: rgba(84, 84, 88, 0.72);
+    --header-bg: #000000;
+    --tag-bg: #141414;
+    --tag-border: #262626;
+    --border: #262626;
+    --border-strong: #38383A;
     --border-hover: #8E8E93;
     --hover-overlay: rgba(255, 255, 255, 0.06);
     --selection: rgba(10, 132, 255, 0.24);
@@ -205,52 +202,6 @@ body.menu-open {
   display: none !important;
 }
 
-/* MATERIAL SYSTEM */
-.glass-low {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
-
-.glass-medium {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
-}
-
-/* Keep backdrop blur on ::before so position: fixed mobile drawer (.nav-links) covers full 100dvh */
-.glass-high {
-  background: transparent;
-  border-bottom: 1px solid var(--border);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.03);
-}
-
-header.glass-high::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--header-bg);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  z-index: -1;
-  transition: background-color 0.25s ease;
-}
-
-.glass-interactive {
-  position: relative;
-  transition:
-    transform 0.25s var(--smooth-easing),
-    border-color 0.2s ease,
-    box-shadow 0.25s var(--smooth-easing);
-}
-
-.glass-interactive:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
 /* TYPOGRAPHY */
 h1,
 h2,
@@ -263,7 +214,7 @@ h4 {
   color: var(--text-primary);
 }
 
-/* HEADER & NAVIGATION (Apple 52px Bar) */
+/* HEADER & NAVIGATION (Apple 52px Bar, solid surface + 1px hairline) */
 header {
   display: flex;
   justify-content: space-between;
@@ -274,6 +225,8 @@ header {
   width: 100%;
   top: 0;
   z-index: 1000;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
   transition:
     transform 0.3s ease,
     background-color 0.25s ease,
@@ -520,12 +473,13 @@ nav {
 }
 
 .hero-section p {
-  font-size: clamp(19px, 2.6vw, 26px);
+  font-size: clamp(19px, 2.4vw, 23px);
+  line-height: 1.45;
+  max-width: 640px;
   color: var(--text-muted);
   font-family: var(--font-sans);
   letter-spacing: -0.015em;
   margin-bottom: 36px;
-  min-height: 40px;
 }
 
 .highlight {
@@ -624,7 +578,7 @@ nav {
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  gap: 1.75rem;
   width: 100%;
 }
 
@@ -643,9 +597,9 @@ nav {
 }
 
 .project-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow);
 }
 
 .card-image-wrapper {
@@ -654,7 +608,7 @@ nav {
   padding: 14px 14px 0;
   overflow: hidden;
   border-bottom: 1px solid var(--border);
-  background: var(--bg-surface);
+  background: var(--bg-stage);
 }
 
 .project-image {
@@ -830,9 +784,7 @@ dialog.apple-dialog[open] {
 }
 
 dialog.apple-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(0, 0, 0, 0.45);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -1061,6 +1013,11 @@ dialog.apple-dialog::backdrop {
 
   .project-grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .project-actions a {
+    min-height: 44px;
   }
 
   .social-icons {

@@ -36,17 +36,16 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
 </head>
 
 <body>
-  <header class="glass-high">
+  <header>
     <div class="logo">
       <a href="#home"><span class="bracket">&lt;</span>A<span class="bracket">/&gt;</span></a>
     </div>
     <nav>
       <div class="nav-left">
-        <button id="theme-toggle" aria-label="Toggle Theme" class="theme-toggle glass-medium glass-interactive">
+        <button id="theme-toggle" aria-label="Toggle Theme" class="theme-toggle">
           <svg id="icon-system" class="theme-svg active" xmlns="http://www.w3.org/2000/svg" width="22" height="22"
             viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -103,11 +102,8 @@
 
   <section id="home" class="section hero-section">
     <div class="content">
-      <!-- <div class="hero-badge">
-        <span class="badge-dot"></span> Available for interesting problems
-      </div> -->
       <h1 class="hero-title">Hi, I'm <span class="highlight">Akash Ramesh</span></h1>
-      <p>I <span id="typed-output"></span></p>
+      <p>Platform Engineer at ADP India. Building fast, local-first software in my spare time.</p>
       <div class="btn-container">
         <a href="#projects" class="btn filled">Explore My Work</a>
         <a href="assets/akash-resume.pdf" download class="btn">Download Resume</a>
@@ -122,43 +118,26 @@
         <h2>About Me</h2>
 
         <p>
-          Hey, I'm <strong>Akash</strong> - a Platform Engineer at
-          <strong>ADP India</strong>. I spend most of my time playing
+          Hey, I'm <strong>Akash</strong> &mdash; a Platform Engineer at
+          <strong>ADP India</strong>. Outside of work, I build fast, local-first software and spend plenty of time playing
           <a
             href="https://www.chess.com/member/bugfreebishop"
             target="_blank"
             rel="noopener noreferrer"
             class="about-link"
-          >chess</a>,
-          but I genuinely enjoy taking ideas from a blank editor to something people can actually use.
+          >chess</a>.
         </p>
 
         <p>
-          I love software that's simple, fast and respects its users. I
-          care about minimal design over feature bloat, and privacy over
-          convenience whenever possible.
+          I prefer software that stays out of your way: minimal interfaces, zero bloat, and privacy by default rather than as an afterthought.
         </p>
 
         <p>
-          That philosophy is what led me to build <strong>Aham</strong> - a
-          cross-platform journaling app built with React Native that works
-          completely offline. No accounts, no cloud sync, no subscriptions. It respects your privacy by not even trying
-          to connect to the internet.
+          That led to <strong>Aham</strong>, a cross-platform journal built with React Native and SQLite that works completely offline. No accounts, no cloud sync, no subscriptions &mdash; it doesn't even ask for internet access.
         </p>
 
         <p>
-          I'm usually trying to beat the Najdorf opening with white, hacking on side projects, thinking about
-          systems design, or chasing down a rabbit hole interesting
-          enough to spend a weekend on.
-        </p>
-
-        <p>
-          Before software completely took over my life, I played chess
-          competitively and picked up six medals at the national and
-          zonal level, including a <strong>CBSE South Zone Gold</strong>
-          and two <strong>CBSE National Silvers</strong>. The board
-          taught me more about patience and pattern recognition than any
-          textbook ever did.
+          On the board, I play the French Defense and the Najdorf. Before software took over, I played competitively and picked up six medals at the national and zonal level, including a <strong>CBSE South Zone Gold</strong> and two <strong>CBSE National Silvers</strong>.
         </p>
       </div>
     </div>
@@ -170,7 +149,7 @@
       <h2 class="section-title">Things I've Built</h2>
       <div class="project-grid">
         <!-- AHAM -->
-        <article class="project-card glass-medium glass-interactive">
+        <article class="project-card">
           <div class="card-image-wrapper">
             <img src="assets/aham-dark.png" data-light="assets/aham-light.png" data-dark="assets/aham-dark.png"
               alt="Aham Screenshot" class="project-image theme-aware-img" />
@@ -183,8 +162,7 @@
               </div>
             </div>
             <p class="project-story">
-              A journal that respects privacy. No accounts, no subscriptions,
-              no cloud sync. Just open the app and write.
+              A privacy-first offline journal with zero accounts, zero subscriptions, and local SQLite persistence. Just open the app and write.
             </p>
             <div class="tech-stack">
               <span>React Native</span>
@@ -192,15 +170,15 @@
               <span>TypeScript</span>
             </div>
             <div class="project-actions">
-              <a href="https://aham.akashramesh.in" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
-              <a href="assets/aham.apk" download><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>Download APK</span></a>
-              <a href="https://github.com/akashramesh13/aham" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
+              <a href="https://aham.akashramesh.in" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
+              <a href="assets/aham.apk" download><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span>APK</span></a>
+              <a href="https://github.com/akashramesh13/aham" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
             </div>
           </div>
         </article>
 
         <!-- PIXEL PURSUIT -->
-        <article class="project-card glass-medium glass-interactive">
+        <article class="project-card">
           <div class="card-image-wrapper">
             <img src="assets/blog-dark.png" data-light="assets/blog-light.png" data-dark="assets/blog-dark.png"
               alt="Pixel Pursuit" class="project-image theme-aware-img" />
@@ -213,8 +191,7 @@
               </div>
             </div>
             <p class="project-story">
-              My corner of the internet. A place where I write about software,
-              Linux, and the things I enjoy building.
+              My corner of the internet. A fast, distraction-free publishing platform for essays on software, Linux, and the things I enjoy building.
             </p>
             <div class="tech-stack">
               <span>React</span>
@@ -222,14 +199,14 @@
               <span>MongoDB</span>
             </div>
             <div class="project-actions">
-              <a href="https://blog.akashramesh.in" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
-              <a href="https://github.com/akashramesh13/blog-frontend" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
+              <a href="https://blog.akashramesh.in" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
+              <a href="https://github.com/akashramesh13/blog-frontend" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
             </div>
           </div>
         </article>
 
         <!-- EXPENSIFY -->
-        <article class="project-card glass-medium glass-interactive">
+        <article class="project-card">
           <div class="card-image-wrapper">
             <img src="assets/expensify-dark.png" alt="Expensify" data-light="assets/expensify-light.png"
               data-dark="assets/expensify-dark.png" class="project-image theme-aware-img" />
@@ -242,8 +219,7 @@
               </div>
             </div>
             <p class="project-story">
-              A personal expense tracker with instant search, date-range filtering,
-              and real-time balance summaries.
+              A personal expense tracker featuring instant keyword search, date-range filtering, and real-time balance summaries.
             </p>
             <div class="tech-stack">
               <span>React</span>
@@ -251,19 +227,18 @@
               <span>Firebase</span>
             </div>
             <div class="project-actions">
-              <a href="https://expensify.akashramesh.in" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
-              <a href="https://github.com/akashramesh13/expensify-app" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
+              <a href="https://expensify.akashramesh.in" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
+              <a href="https://github.com/akashramesh13/expensify-app" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
             </div>
           </div>
         </article>
 
         <!-- INDECISION -->
-        <article class="project-card glass-medium glass-interactive">
+        <article class="project-card">
           <div class="card-image-wrapper">
-            <!-- Using data attributes for light and dark image sources -->
             <img src="assets/indecision-dark.png" data-light="assets/indecision-light.png"
               data-dark="assets/indecision-dark.png" alt="Indecision"
-              class="project-image theme-aware-img theme-aware-img" />
+              class="project-image theme-aware-img" />
           </div>
           <div class="project-content">
             <div class="project-header">
@@ -273,16 +248,15 @@
               </div>
             </div>
             <p class="project-story">
-              A fun little project that settles the "I don't know" problem
-              with a single click.
+              A lightweight task randomizer that settles the "what should I do next?" problem with a single click.
             </p>
             <div class="tech-stack">
               <span>React</span>
               <span>JavaScript</span>
             </div>
             <div class="project-actions">
-              <a href="https://indecision.akashramesh.in" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Live Demo</span></a>
-              <a href="https://github.com/akashramesh13/indecision-app" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
+              <a href="https://indecision.akashramesh.in" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg><span>Visit</span></a>
+              <a href="https://github.com/akashramesh13/indecision-app" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span>GitHub</span></a>
             </div>
           </div>
         </article>
