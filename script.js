@@ -151,14 +151,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextMode = cycleOrder[(currentIndex + 1) % cycleOrder.length];
     const currentResolved =
       currentTheme === "theme-system" ? getSystemTheme() : currentTheme;
-    const nextResolved =
-      nextMode === "theme-system" ? getSystemTheme() : nextMode;
 
     const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
     if (
       lightNudgeDialog &&
       !nudgeSeen &&
-      (currentResolved === "theme-dark" || nextResolved === "theme-dark")
+      currentResolved !== "theme-dark" && nextMode === "theme-dark"
     ) {
       lightNudgeDialog.showModal();
       return;

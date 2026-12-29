@@ -2,15 +2,15 @@
    Akash Ramesh Portfolio — Apple Human Interface Guidelines Design System
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 
 :root {
   color-scheme: light dark;
 
   /* Unified Typography — Inter + IBM Plex Mono paired with Apple HIG fallbacks */
-  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
 
   /* Animation */
   --spring-easing: cubic-bezier(0.16, 1, 0.3, 1);
@@ -900,6 +900,7 @@ dialog.apple-dialog::backdrop {
   .nav-left {
     flex: 1;
   }
+
 
   .nav-links {
     position: fixed;
