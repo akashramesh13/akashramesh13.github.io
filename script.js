@@ -1,68 +1,42 @@
-$(document).ready(function () {
-  // Mobile Nav Drawer - Flawless execution
-  $(".hamburger").on("click", function (e) {
-    e.stopPropagation();
-    $(".nav-links").toggleClass("active");
-    $(this).toggleClass("active");
-    $("body").toggleClass("menu-open");
-  });
+document.addEventListener("DOMContentLoaded", () => {
+  const menu = document.querySelector(".hamburger");
+  const links = document.querySelector(".nav-links");
+  const anchors = links.querySelectorAll("a");
+  const sections = document.querySelectorAll(".section");
+  const progress = document.getElementById("scroll-progress");
 
-  $(".nav-links a").on("click", function () {
-    $(".nav-links").removeClass("active");
-    $(".hamburger").removeClass("active");
-    $("body").removeClass("menu-open");
-  });
-
-  $(document).on("click", function (e) {
-    if (!$(e.target).closest("nav").length) {
-      $(".nav-links").removeClass("active");
-      $(".hamburger").removeClass("active");
-      $("body").removeClass("menu-open");
-    }
-  });
-
-  // Scrollspy with bottom-of-page detection
-  function updateScrollspy() {
-    let scrollPosition = $(window).scrollTop();
-    let windowHeight = $(window).height();
-    let docHeight = $(document).height();
-
-    // If scrolled to the bottom of the page (within 60px), highlight Contact
-    if (scrollPosition + windowHeight >= docHeight - 60) {
-      $(".nav-links a").removeClass("active");
-      $(".nav-links a[href='#contact']").addClass("active");
-      return;
-    }
-
-    let activeId = "";
-    $(".section").each(function () {
-      let sectionTop = $(this).offset().top - 140;
-      let sectionBottom = sectionTop + $(this).outerHeight();
-      let sectionId = $(this).attr("id");
-      if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-        activeId = sectionId;
-      }
-    });
-
-    if (activeId) {
-      $(".nav-links a").removeClass("active");
-      $(".nav-links a[href='#" + activeId + "']").addClass("active");
-    }
+  function setMenu(open) {
+    links.classList.toggle("active", open);
+    menu.classList.toggle("active", open);
+    menu.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
   }
 
-  $(window).on("scroll", updateScrollspy);
-  updateScrollspy();
+  menu.addEventListener("click", () => setMenu(!links.classList.contains("active")));
+  document.addEventListener("click", event => {
+    if (!event.target.closest("nav") || event.target.closest(".nav-links a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && links.classList.contains("active")) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
 
-  // Scroll Progress Bar
-  const progressBar = document.getElementById("scroll-progress");
-  if (progressBar) {
-    $(window).on("scroll", function () {
-      const scrollTotal = $(document).height() - $(window).height();
-      const scrollPosition = $(window).scrollTop();
-      const scrollPercent = (scrollPosition / scrollTotal) * 100;
-      progressBar.style.width = scrollPercent + "%";
-    });
+  function updateScroll() {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    let active = "home";
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= 140) active = section.id;
+    }
+    if (distance > 0 && window.scrollY >= distance - 2) active = "contact";
+    anchors.forEach(link => link.classList.toggle("active", link.hash === "#" + active));
+    if (progress) progress.style.width = (distance > 0 ? window.scrollY / distance * 100 : 0) + "%";
   }
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  window.addEventListener("resize", updateScroll);
+  updateScroll();
 
   // Scroll Reveal Animations (Apple Clean Fade — reveals once and stays visible)
   const revealElements = document.querySelectorAll(

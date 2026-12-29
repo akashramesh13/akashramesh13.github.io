@@ -8,8 +8,8 @@
   color-scheme: light dark;
 
   /* Unified Typography — Inter + IBM Plex Mono paired with Apple HIG fallbacks */
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
 
   /* Animation */
@@ -153,10 +153,6 @@
   }
 }
 
-html.platform-apple {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", sans-serif;
-  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
-}
 
 * {
   margin: 0;
@@ -172,7 +168,6 @@ html {
 
 body {
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   overflow-x: hidden;
@@ -292,6 +287,9 @@ nav {
 }
 
 .hamburger {
+  border: 0;
+  background: transparent;
+  padding: 0;
   display: none;
   cursor: pointer;
   color: var(--text-primary);
@@ -303,14 +301,28 @@ nav {
 }
 
 /* Theme Toggle Button (Apple Circular Pill) */
+.theme-toggle > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke-width: 2;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .theme-toggle {
+  box-sizing: border-box;
+  flex-shrink: 0;
   color: var(--text-muted);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 980px;
   border: 1px solid var(--border);
   background: transparent;
@@ -847,8 +859,8 @@ dialog.apple-dialog::backdrop {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     z-index: 1001;
     cursor: pointer;
@@ -887,11 +899,6 @@ dialog.apple-dialog::backdrop {
 
   .nav-left {
     flex: 1;
-  }
-
-  .theme-toggle {
-    width: 34px;
-    height: 34px;
   }
 
   .nav-links {
