@@ -65,10 +65,6 @@ document.addEventListener("DOMContentLoaded", () => {
 // 3-Way Theme Switcher Logic (System Default + Light + Dark + Light Theme recommendation modal)
 document.addEventListener("DOMContentLoaded", () => {
   const themeToggle = document.getElementById("theme-toggle");
-  const lightNudgeDialog = document.getElementById("light-theme-dialog");
-  const chooseLightBtn = document.getElementById("light-theme-choose-light");
-  const chooseDarkBtn = document.getElementById("light-theme-choose-dark");
-  const LIGHT_NUDGE_KEY = "portfolio-light-nudge-seen";
 
   const themes = ["theme-system", "theme-light", "theme-dark"];
   const icons = {
@@ -101,43 +97,6 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-  if (lightNudgeDialog) {
-    if (!("closedBy" in HTMLDialogElement.prototype)) {
-      let pressedOutside = false;
-      const isOutside = (e) => {
-        const rect = lightNudgeDialog.getBoundingClientRect();
-        return (
-          e.clientX < rect.left ||
-          e.clientX > rect.right ||
-          e.clientY < rect.top ||
-          e.clientY > rect.bottom
-        );
-      };
-      lightNudgeDialog.addEventListener("pointerdown", (e) => {
-        pressedOutside = isOutside(e);
-      });
-      lightNudgeDialog.addEventListener("pointerup", (e) => {
-        if (pressedOutside && isOutside(e)) {
-          lightNudgeDialog.close();
-        }
-      });
-    }
-
-    chooseLightBtn?.addEventListener("click", () => {
-      localStorage.setItem(LIGHT_NUDGE_KEY, "1");
-      currentTheme = "theme-light";
-      applyTheme("theme-light", true);
-      lightNudgeDialog.close();
-    });
-
-    chooseDarkBtn?.addEventListener("click", () => {
-      localStorage.setItem(LIGHT_NUDGE_KEY, "1");
-      currentTheme = "theme-dark";
-      applyTheme("theme-dark", true);
-      lightNudgeDialog.close();
-    });
-  }
-
   themeToggle.addEventListener("click", () => {
     const isSystemDark =
       window.matchMedia &&
@@ -147,18 +106,6 @@ document.addEventListener("DOMContentLoaded", () => {
       : ["theme-system", "theme-dark", "theme-light"];
     const currentIndex = cycleOrder.indexOf(currentTheme);
     const nextMode = cycleOrder[(currentIndex + 1) % cycleOrder.length];
-    const currentResolved =
-      currentTheme === "theme-system" ? getSystemTheme() : currentTheme;
-
-    const nudgeSeen = localStorage.getItem(LIGHT_NUDGE_KEY) === "1";
-    if (
-      lightNudgeDialog &&
-      !nudgeSeen &&
-      currentResolved !== "theme-dark" && nextMode === "theme-dark"
-    ) {
-      lightNudgeDialog.showModal();
-      return;
-    }
 
     currentTheme = nextMode;
 
@@ -192,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
       svg.classList.remove("active");
     });
 
+    themeToggle.setAttribute("aria-label", "Theme: " + themeName.slice(6) + " (switch theme)");
     const activeIconId = icons[themeName] || "icon-system";
     document.getElementById(activeIconId)?.classList.add("active");
 
