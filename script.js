@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const links = document.querySelector(".nav-links");
   const anchors = links.querySelectorAll("a");
   const sections = document.querySelectorAll(".section");
-  const progress = document.getElementById("scroll-progress");
 
   function setMenu(open) {
     links.classList.toggle("active", open);
@@ -31,7 +30,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (distance > 0 && window.scrollY >= distance - 2) active = "contact";
     anchors.forEach(link => link.classList.toggle("active", link.hash === "#" + active));
-    if (progress) progress.style.width = (distance > 0 ? window.scrollY / distance * 100 : 0) + "%";
   }
 
   window.addEventListener("scroll", updateScroll, { passive: true });
@@ -213,21 +211,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function updateFavicon(themeName) {
-    let accentColor = "#0071E3";
-    let bgColor = "#FFFFFF";
-    let textColor = "#1D1D1F";
-
-    if (themeName !== "theme-light") {
-      accentColor = "#0A84FF";
-      bgColor = "#000000";
-      textColor = "#F5F5F7";
-    }
+    const light = themeName === "theme-light";
+    const bgColor = light ? "#FFFFFF" : "#000000";
+    const textColor = light ? "#1D1D1F" : "#F5F5F7";
 
     const svg = `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
   <rect width="100" height="100" rx="24" fill="${bgColor}" />
   <text x="50" y="68" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif" font-size="46" font-weight="900" fill="${textColor}" text-anchor="middle" letter-spacing="-2">
-    <tspan fill="${accentColor}">&lt;</tspan>A<tspan fill="${accentColor}">/&gt;</tspan>
+    &lt;A/&gt;
   </text>
 </svg>`.trim();
 

@@ -13,6 +13,6 @@
     text-anchor="middle"
     letter-spacing="-2"
   >
-    <tspan fill="#f5a97f">&lt;</tspan>A<tspan fill="#f5a97f">/&gt;</tspan>
+    &lt;A/&gt;
   </text>
 </svg>
